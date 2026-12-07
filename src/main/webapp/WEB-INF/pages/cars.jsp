@@ -5,8 +5,10 @@
 <t:pageTemplate pageTitle="Cars">
     <h1>Cars</h1>
     <form method="POST" action="${pageContext.request.contextPath}/Cars">
-        <a href="${pageContext.request.contextPath}/AddCar" class="btn btn-primary btn-lg">Add Car</a>
-        <button type="submit" class="btn btn-danger">Delete Cars</button>
+        <c:if test="${pageContext.request.isUserInRole('WRITE_CARS')}">
+            <a href="${pageContext.request.contextPath}/AddCar" class="btn btn-primary btn-lg">Add Car</a>
+            <button type="submit" class="btn btn-danger">Delete Cars</button>
+        </c:if>
         <table class="container text-center">
             <thead>
                 <tr class="row">
@@ -25,7 +27,9 @@
                         <td class="col">${car.parkingSpot}</td>
                         <td class="col">${car.ownerName}</td>
                         <td class="col">
-                            <a class="btn btn-secondary" href="${pageContext.request.contextPath}/EditCar?id=${car.id}">Edit Car</a>
+                            <c:if test="${pageContext.request.isUserInRole('WRITE_CARS')}">
+                                <a class="btn btn-secondary" href="${pageContext.request.contextPath}/EditCar?id=${car.id}">Edit Car</a>
+                            </c:if>
                         </td>
                     </tr>
                 </c:forEach>
